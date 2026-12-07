@@ -85,8 +85,8 @@ int XEmacLite_EnableInterrupts(XEmacLite *InstancePtr)
 	/*
 	 * Verify that the handlers are in place.
 	 */
-	if ((InstancePtr->RecvHandler == (XEmacLite_Handler) StubHandler) ||
-	    (InstancePtr->SendHandler == (XEmacLite_Handler) StubHandler)) {
+	if ((InstancePtr->RecvHandler == (XEmacLite_Handler) XEmacLite_StubHandler) ||
+	    (InstancePtr->SendHandler == (XEmacLite_Handler) XEmacLite_StubHandler)) {
 		return XST_NO_CALLBACK;
 	}
 
