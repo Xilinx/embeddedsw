@@ -63,7 +63,7 @@
 
 /************************** Function Prototypes ******************************/
 
-void StubHandler(void *CallBackRef, u32 Bank, u32 Status); /* Stub handler */
+void XGpioPs_StubHandler(void *CallBackRef, u32 Bank, u32 Status); /* Stub handler */
 
 /*****************************************************************************/
 /**
@@ -71,7 +71,7 @@ void StubHandler(void *CallBackRef, u32 Bank, u32 Status); /* Stub handler */
 * @brief Initializes an XGpioPs instance and driver.
 *
 * Initializes all members of the XGpioPs instance structure and assigns
-* StubHandlers to the bank status handlers.
+* XGpioPs_StubHandlers to the bank status handlers.
 *
 * @param[in,out] InstancePtr Pointer to the XGpioPs instance.
 * @param[in]     ConfigPtr Pointer to the XGpioPs device configuration
@@ -101,7 +101,7 @@ s32 XGpioPs_CfgInitialize(XGpioPs *InstancePtr, const XGpioPs_Config *ConfigPtr,
 #ifndef SDT
 	InstancePtr->GpioConfig.DeviceId = ConfigPtr->DeviceId;
 #endif
-	InstancePtr->Handler = (XGpioPs_Handler)StubHandler;
+	InstancePtr->Handler = (XGpioPs_Handler)XGpioPs_StubHandler;
 	InstancePtr->Platform = XGetPlatform_Info();
 
 	/* Initialize the Bank data based on platform */
@@ -789,7 +789,7 @@ void XGpioPs_GetBankPin(u8 PinNumber, u8 *BankNumber, u8 *PinNumberInBank)
 * @param[in]   Status Interrupt status of the GPIO bank.
 *
 ******************************************************************************/
-void StubHandler(void *CallBackRef, u32 Bank, u32 Status)
+void XGpioPs_StubHandler(void *CallBackRef, u32 Bank, u32 Status)
 {
 	(void) CallBackRef;
 	(void) Bank;

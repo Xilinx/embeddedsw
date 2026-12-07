@@ -129,8 +129,8 @@ int XEmacLite_CfgInitialize(XEmacLite *InstancePtr,
 
 	InstancePtr->NextTxBufferToUse = 0x0;
 	InstancePtr->NextRxBufferToUse = 0x0;
-	InstancePtr->RecvHandler = (XEmacLite_Handler) StubHandler;
-	InstancePtr->SendHandler = (XEmacLite_Handler) StubHandler;
+	InstancePtr->RecvHandler = (XEmacLite_Handler) XEmacLite_StubHandler;
+	InstancePtr->SendHandler = (XEmacLite_Handler) XEmacLite_StubHandler;
 
 	/*
 	 * Clear the TX CSR's in case this is a restart.
@@ -546,7 +546,7 @@ void XEmacLite_SetMacAddress(XEmacLite *InstancePtr, u8 *AddressPtr)
 * @param[in] CallBackRef is a pointer to the upper layer callback reference.
 *
 ******************************************************************************/
-void StubHandler(void *CallBackRef)
+void XEmacLite_StubHandler(void *CallBackRef)
 {
 	(void)(CallBackRef);
 	Xil_AssertVoidAlways();
