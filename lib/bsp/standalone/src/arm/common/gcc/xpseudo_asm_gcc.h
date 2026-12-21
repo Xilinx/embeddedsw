@@ -62,7 +62,7 @@ extern "C" {
 		rval;\
 	})
 
-#define mtcpsr(v) __asm__ __volatile__ ("msr DAIF, %0" : : "r" (v))
+#define mtcpsr(v) __asm__ __volatile__ ("msr DAIF, %0" : : "r" (v) : "memory")
 
 #define cpsiei()	//__asm__ __volatile__("cpsie	i\n")
 #define cpsidi()	//__asm__ __volatile__("cpsid	i\n")
@@ -151,7 +151,7 @@ extern "C" {
 
 #define mtcpsr(v)	__asm__ __volatile__(\
 	"msr	cpsr,%0\n"\
-	: : "r" (v) : "cc" \
+	: : "r" (v) : "cc", "memory" \
 				      )
 
 #define cpsiei()	__asm__ __volatile__("cpsie	i\n")
